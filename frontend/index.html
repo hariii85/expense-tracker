@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Expense Tracker</h1>
+      <label class="month-picker">
+        <span>Month</span>
+        <input type="month" id="month-select" aria-label="Summary month">
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left column: add/edit form and budget -->
+    <section class="column">
+      <div class="card">
+        <h2 id="form-heading">Add expense</h2>
+        <form id="expense-form" novalidate>
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" maxlength="100" autocomplete="off" placeholder="e.g. Lunch">
+            <p class="error" data-error-for="title"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="amount">Amount (₹)</label>
+              <input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0.00">
+              <p class="error" data-error-for="amount"></p>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category"></select>
+              <p class="error" data-error-for="category"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="expense_date">Date</label>
+            <input id="expense_date" name="expense_date" type="date">
+            <p class="error" data-error-for="expense_date"></p>
+          </div>
+          <div class="field">
+            <label for="description">Description <span class="muted">(optional)</span></label>
+            <textarea id="description" name="description" rows="2" maxlength="500"></textarea>
+            <p class="error" data-error-for="description"></p>
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="btn primary">Add expense</button>
+            <button type="button" id="cancel-edit" class="btn ghost" hidden>Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Monthly budget</h2>
+        <form id="budget-form" class="budget-form" novalidate>
+          <input id="budget-amount" inputmode="decimal" placeholder="e.g. 5000" aria-label="Budget amount">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" id="clear-budget" class="btn ghost" hidden>Remove</button>
+        </form>
+        <p class="error" data-error-for="budget"></p>
+        <div id="budget-status"></div>
+      </div>
+    </section>
+
+    <!-- Right column: summary and list -->
+    <section class="column wide">
+      <div class="card">
+        <h2 id="summary-heading">Summary</h2>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Total spent</span><span id="stat-total" class="stat-value">₹0.00</span></div>
+          <div class="stat"><span class="stat-label">Expenses</span><span id="stat-count" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Top category</span><span id="stat-top" class="stat-value small">–</span></div>
+        </div>
+        <ul id="category-breakdown" class="breakdown"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Expenses</h2>
+        <div class="filters">
+          <input id="filter-search" type="search" placeholder="Search by title" aria-label="Search by title">
+          <select id="filter-category" aria-label="Filter by category"></select>
+          <label class="date-filter"><span>From</span><input id="filter-start" type="date"></label>
+          <label class="date-filter"><span>To</span><input id="filter-end" type="date"></label>
+          <button type="button" id="clear-filters" class="btn ghost">Clear</button>
+        </div>
+        <p class="error" data-error-for="filters"></p>
+        <p id="list-meta" class="muted"></p>
+        <ul id="expense-list" class="expense-list"></ul>
+        <div id="empty-state" class="empty" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
